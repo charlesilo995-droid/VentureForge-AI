@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VentureForge AI — AI App & Game Venture Studio</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel-2: #131f38;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #10203f 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101c;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill strong { color: var(--accent-2); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr !important; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 38px);
+      line-height: 1.15;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--accent-2); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-val.blue { color: var(--accent); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080d19;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .type-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080d19;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .type-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+      border: 0;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button.success {
+      background: linear-gradient(135deg, var(--accent-2), #059669);
+      color: #04130d;
+      border: 0;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .narration-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 13px;
+    }
+
+    .narration-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .log-list {
+      margin-top: 12px;
+      max-height: 180px;
+      overflow-y: auto;
+      background: #080d19;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .log-item { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .log-item:last-child { border-bottom: 0; }
+
+    .preview-stage {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .status-badge.live {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-2);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .mini-game-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #080d19;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+
+    .small-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="brand-badge">VF</span>
+        <span>VentureForge AI</span>
+      </div>
+      <div class="nav-actions">
+        <div class="pill">Creator Wallet: <strong id="walletDisplay">$1,250.00</strong></div>
+        <div class="pill">Live Builds: <strong id="liveCountDisplay">0</strong></div>
+        <button class="secondary" id="voiceToggleBtn" type="button">Voice: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <span class="status-badge">AI Venture & Distribution Studio</span>
+        <h1>Build <span class="gradient-text">Games, Websites & Business Apps</span> — Then Go Live to Earn</h1>
+        <p class="sub">
+          Configure your concept, listen as the AI builder reads every build step aloud, test an interactive live preview, project revenue/payout splits, and export a ready-to-publish bundle.
+        </p>
+        <div class="grid-3">
+          <div class="kpi">
+            <div class="kpi-label">1. AI Build + Voice</div>
+            <div class="kpi-val blue">Speaks Live</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">2. Monetize & Earn</div>
+            <div class="kpi-val">85% Creator Share</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">3. Distribute Live</div>
+            <div class="kpi-val gold">1-Click Export</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Portfolio & Earnings Overview</div>
+        <div class="kpi-grid" style="margin-top: 10px;">
+          <div class="kpi">
+            <div class="kpi-label">Est. Monthly Yield</div>
+            <div class="kpi-val" id="estMonthly">$0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Launch Readiness</div>
+            <div class="kpi-val gold" id="readinessVal">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Active Tier</div>
+            <div class="kpi-val blue" id="tierVal">Seed Forge</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Distribution Channels</div>
+            <div class="kpi-val" id="channelsVal">Web + PWA</div>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="progressBar"></div></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <!-- Left: AI Builder -->
+      <div class="card">
+        <h2 style="margin: 0 0 4px;">1. AI App & Game Generator</h2>
+        <p class="sub">Choose what you are building and let the AI narrate each step as it constructs your app.</p>
+
+        <label>Asset Category</label>
+        <div class="type-tabs" id="categoryTabs">
+          <button type="button" class="type-btn active" data-type="Game">Arcade / Web Game</button>
+          <button type="button" class="type-btn" data-type="Website">Landing / SaaS Site</button>
+          <button type="button" class="type-btn" data-type="Business App">Business / Tool App</button>
+        </div>
+
+        <label for="projectName">Project Name</label>
+        <input id="projectName" type="text" value="Neon Dash & Coin Vault" />
+
+        <label for="monetizationModel">Earning & Monetization Model</label>
+        <select id="monetizationModel">
+          <option value="Rewarded Ads + Micro-Packs (85% Creator)">Rewarded Ads + Micro-Packs (85% Creator)</option>
+          <option value="Monthly Subscription / SaaS (88% Creator)">Monthly Subscription / SaaS (88% Creator)</option>
+          <option value="Sponsored Lead & Booking Engine (90% Creator)">Sponsored Lead & Booking Engine (90% Creator)</option>
+        </select>
+
+        <label for="targetUsers">Estimated Weekly Active Users (WAU)</label>
+        <input id="targetUsers" type="number" min="10" max="1000000" value="1500" />
+
+        <label for="promptInput">Core Concept & Features</label>
+        <textarea id="promptInput">Fast-paced tap-and-dodge game with daily streak rewards, leaderboard points, and instant mobile browser play.</textarea>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="buildBtn">Build & Read Aloud</button>
+          <button type="button" class="secondary" id="stopVoiceBtn">Stop Voice</button>
+          <button type="button" class="success" id="goLiveBtn">Distribute & Go Live</button>
+        </div>
+
+        <div class="narration-box">
+          <div class="narration-header">
+            <span id="narrationStage">AI Narrator Standby</span>
+            <span id="speechSupportTag">Checking Speech API...</span>
+          </div>
+          <div id="narrationText">Click "Build & Read Aloud" to hear the AI explain the architecture, monetization flow, and launch checklist step by step.</div>
+        </div>
+
+        <div class="log-list" id="buildLog">
+          <div class="log-item">[Ready] Select a category, enter your idea, and press Build & Read Aloud.</div>
+        </div>
+      </div>
+
+      <!-- Right: Live Preview & Go-Live Distribution -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 style="margin: 0 0 4px;">2. Live Interactive Preview & Go-Live</h2>
+            <p class="sub" style="margin:0;">Test the generated build, export your bundle, and publish to a live URL.</p>
+          </div>
+          <span class="status-badge" id="liveBadge">Draft Mode</span>
+        </div>
+
+        <div class="preview-stage" style="margin-top: 14px;">
+          <div>
+            <div style="font-size: 12px; color: var(--muted);">Active Build: <strong id="previewTitle" style="color:var(--text);">Neon Dash & Coin Vault</strong> (<span id="previewType">Game</span>)</div>
+            <p id="previewDesc" style="font-size: 13px; color: var(--muted); margin: 8px 0;">
+              Fast-paced tap-and-dodge game with daily streak rewards, leaderboard points, and instant mobile browser play.
+            </p>
+
+            <div class="mini-game-box" id="interactiveWidget">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Interactive Build Sandbox</strong>
+                <span id="sandboxScore" style="color: var(--accent-2); font-weight: 800;">Score / Revenue Pts: 0</span>
+              </div>
+              <p style="font-size: 12px; color: var(--muted); margin: 6px 0 10px;">
+                Tap below to test user engagement & reward triggers inside your generated build:
+              </p>
+              <button type="button" class="primary" id="sandboxActionBtn">Trigger Action (+25 Pts)</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+            <div style="font-size: 12px; color: var(--muted);">Live Distribution Link:</div>
+            <div id="liveUrlText" style="font-size: 13px; font-weight: 700; color: var(--accent); word-break: break-all; margin-top: 2px;">
+              Not published yet — click "Distribute & Go Live"
+            </div>
+            <div class="btn-row" style="margin-top: 10px;">
+              <button type="button" class="secondary" id="downloadJsonBtn">Export Blueprint (.json)</button>
+              <button type="button" class="secondary" id="downloadStandaloneBtn">Export Standalone App (.html)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom: Published Ventures & Earning Ledger -->
+    <section class="card">
+      <h2 style="margin: 0 0 4px;">3. Distributed Ventures & Earning Ledger</h2>
+      <p class="sub">Track every game, website, or business app you distribute, simulate payouts, and reopen its live preview.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Venture</th>
+            <th>Type</th>
+            <th>Model</th>
+            <th>Est. / Mo</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="venturesTableBody">
+          <tr>
+            <td colspan="6" style="color: var(--muted);">No distributed ventures yet. Build a project and click "Distribute & Go Live".</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small-note">
+        Note: Revenue projections, wallet balances, and instant live-link publishing in this single-file GitHub build run locally in your browser so you can test and publish static pages immediately. Connect a backend API + payment processor when ready for real money collection and external AI model calls.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      type: "Game",
+      wallet: 1250,
+      ventures: [],
+      score: 0,
+      voiceEnabled: true,
+      isBuilding: false,
+      currentBuild: null
+    };
+
+    const el = {
+      categoryTabs: document.getElementById("categoryTabs"),
+      projectName: document.getElementById("projectName"),
+      monetizationModel: document.getElementById("monetizationModel"),
+      targetUsers: document.getElementById("targetUsers"),
+      promptInput: document.getElementById("promptInput"),
+      buildBtn: document.getElementById("buildBtn"),
+      stopVoiceBtn: document.getElementById("stopVoiceBtn"),
+      goLiveBtn: document.getElementById("goLiveBtn"),
+      voiceToggleBtn: document.getElementById("voiceToggleBtn"),
+      narrationStage: document.getElementById("narrationStage"),
+      narrationText: document.getElementById("narrationText"),
+      speechSupportTag: document.getElementById("speechSupportTag"),
+      buildLog: document.getElementById("buildLog"),
+      previewTitle: document.getElementById("previewTitle"),
+      previewType: document.getElementById("previewType"),
+      previewDesc: document.getElementById("previewDesc"),
+      sandboxActionBtn: document.getElementById("sandboxActionBtn"),
+      sandboxScore: document.getElementById("sandboxScore"),
+      liveBadge: document.getElementById("liveBadge"),
+      liveUrlText: document.getElementById("liveUrlText"),
+      downloadJsonBtn: document.getElementById("downloadJsonBtn"),
+      downloadStandaloneBtn: document.getElementById("downloadStandaloneBtn"),
+      venturesTableBody: document.getElementById("venturesTableBody"),
+      walletDisplay: document.getElementById("walletDisplay"),
+      liveCountDisplay: document.getElementById("liveCountDisplay"),
+      estMonthly: document.getElementById("estMonthly"),
+      readinessVal: document.getElementById("readinessVal"),
+      tierVal: document.getElementById("tierVal"),
+      progressBar: document.getElementById("progressBar")
+    };
+
+    const hasSpeech = typeof window !== "undefined" && "speechSynthesis" in window;
+    el.speechSupportTag.textContent = hasSpeech ? "Web Speech Ready" : "Text Mode (No TTS)";
+
+    function addLog(msg) {
+      const div = document.createElement("div");
+      div.className = "log-item";
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      div.textContent = `[${time}] ${msg}`;
+      el.buildLog.appendChild(div);
+      el.buildLog.scrollTop = el.buildLog.scrollHeight;
+    }
+
+    function speakText(text) {
+      el.narrationText.textContent = text;
+      if (!state.voiceEnabled || !hasSpeech) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.02;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        // Ignore browser speech blocks if user hasn't interacted yet
+      }
+    }
+
+    function computeMonthlyEstimate(wau, modelStr, type) {
+      const users = Math.max(10, Number(wau) || 100);
+      let multiplier = 0.35;
+      if (modelStr.includes("Subscription")) multiplier = 1.25;
+      if (modelStr.includes("Sponsored")) multiplier = 0.9;
+      if (type === "Business App") multiplier *= 1.2;
+      return Math.round(users * multiplier);
+    }
+
+    function updateMetrics() {
+      const wau = Number(el.targetUsers.value) || 100;
+      const monthly = computeMonthlyEstimate(wau, el.monetizationModel.value, state.type);
+      el.estMonthly.textContent = `$${monthly.toLocaleString()}`;
+      el.walletDisplay.textContent = `$${state.wallet.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      el.liveCountDisplay.textContent = String(state.ventures.length);
+
+      const readiness = state.currentBuild ? (state.currentBuild.liveUrl ? 100 : 70) : 25;
+      el.readinessVal.textContent = `${readiness}%`;
+      el.progressBar.style.width = `${readiness}%`;
+
+      if (state.ventures.length >= 3) el.tierVal.textContent = "Growth Studio";
+      else if (state.ventures.length >= 1) el.tierVal.textContent = "Published Creator";
+      else el.tierVal.textContent = "Seed Forge";
+    }
+
+    function syncPreviewFromForm() {
+      const name = el.projectName.value.trim() || "Untitled Venture";
+      const desc = el.promptInput.value.trim() || "AI-generated venture concept ready for testing and distribution.";
+      el.previewTitle.textContent = name;
+      el.previewType.textContent = state.type;
+      el.previewDesc.textContent = desc;
+
+      if (state.type === "Game") {
+        el.sandboxActionBtn.textContent = "Play Round (+25 Pts)";
+      } else if (state.type === "Website") {
+        el.sandboxActionBtn.textContent = "Test Conversion CTA (+25 Pts)";
+      } else {
+        el.sandboxActionBtn.textContent = "Run Business Workflow (+25 Pts)";
+      }
+      updateMetrics();
+    }
+
+    el.categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".type-btn");
+      if (!btn) return;
+      document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.type = btn.dataset.type;
+
+      if (state.type === "Game") {
+        el.projectName.value = "Neon Dash & Coin Vault";
+        el.promptInput.value = "Fast-paced tap-and-dodge game with daily streak rewards, leaderboard points, and instant mobile browser play.";
+      } else if (state.type === "Website") {
+        el.projectName.value = "CreatorScale AI Launchpad";
+        el.promptInput.value = "High-converting landing page with interactive pricing tiers, instant demo booking, and lead capture funnel.";
+      } else {
+        el.projectName.value = "ClientFlow Invoice & Booking Hub";
+        el.promptInput.value = "Streamlined business app for scheduling appointments, tracking client status, and collecting recurring payments.";
+      }
+      syncPreviewFromForm();
+    });
+
+    [el.projectName, el.monetizationModel, el.targetUsers, el.promptInput].forEach((input) => {
+      input.addEventListener("input", syncPreviewFromForm);
+      input.addEventListener("change", syncPreviewFromForm);
+    });
+
+    el.voiceToggleBtn.addEventListener("click", () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      el.voiceToggleBtn.textContent = state.voiceEnabled ? "Voice: ON" : "Voice: OFF";
+      if (!state.voiceEnabled && hasSpeech) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    el.stopVoiceBtn.addEventListener("click", () => {
+      if (hasSpeech) window.speechSynthesis.cancel();
+      el.narrationStage.textContent = "Narrator Stopped";
+      addLog("Voice narration stopped.");
+    });
+
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    el.buildBtn.addEventListener("click", async () => {
+      if (state.isBuilding) return;
+      state.isBuilding = true;
+      el.buildBtn.disabled = true;
+
+      const name = el.projectName.value.trim() || "Untitled Venture";
+      const model = el.monetizationModel.value;
+      const wau = Number(el.targetUsers.value) || 100;
+      const monthly = computeMonthlyEstimate(wau, model, state.type);
+
+      const steps = [
+        {
+          stage: "Step 1/3 • Scoping Architecture",
+          msg: `Building ${name}, a ${state.type} designed for ${wau.toLocaleString()} weekly active users.`
+        },
+        {
+          stage: "Step 2/3 • Wiring Revenue Engine",
+          msg: `Connecting ${model}, with estimated monthly earning potential around ${monthly} dollars.`
+        },
+        {
+          stage: "Step 3/3 • Preparing Live Distribution",
+          msg: `Build complete. You can test the interactive preview now, export your files, or click Distribute and Go Live.`
+        }
+      ];
+
+      for (const s of steps) {
+        el.narrationStage.textContent = s.stage;
+        addLog(`${s.stage}: ${s.msg}`);
+        speakText(s.msg);
+        await wait(2400);
+      }
+
+      state.currentBuild = {
+        id: "vf_" + Math.random().toString(36).slice(2, 8),
+        name,
+        type: state.type,
+        model,
+        wau,
+        monthly,
+        prompt: el.promptInput.value.trim(),
+        liveUrl: null
+      };
+
+      state.isBuilding = false;
+      el.buildBtn.disabled = false;
+      syncPreviewFromForm();
+    });
+
+    el.sandboxActionBtn.addEventListener("click", () => {
+      state.score += 25;
+      el.sandboxScore.textContent = `Score / Revenue Pts: ${state.score}`;
+      addLog(`Sandbox action triggered (+25 pts). Total pts: ${state.score}`);
+    });
+
+    function renderVenturesTable() {
+      if (!state.ventures.length) {
+        el.venturesTableBody.innerHTML = `<tr><td colspan="6" style="color: var(--muted);">No distributed ventures yet. Build a project and click "Distribute & Go Live".</td></tr>`;
+        return;
+      }
+
+      el.venturesTableBody.innerHTML = state.ventures.map((v, idx) => `
+        <tr>
+          <td><strong>${escapeHtml(v.name)}</strong><br><span style="font-size:11px;color:var(--accent);">${escapeHtml(v.liveUrl)}</span></td>
+          <td>${escapeHtml(v.type)}</td>
+          <td>${escapeHtml(v.model)}</td>
+          <td style="color:var(--accent-2);font-weight:700;">$${v.monthly.toLocaleString()}/mo</td>
+          <td><span class="status-badge live">LIVE</span></td>
+          <td>
+            <button type="button" class="secondary" style="padding:6px 10px;font-size:12px;" onclick="collectPayout(${idx})">Collect +$${Math.max(25, Math.round(v.monthly * 0.1))}</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.collectPayout = function(index) {
+      const v = state.ventures[index];
+      if (!v) return;
+      const payout = Math.max(25, Math.round(v.monthly * 0.1));
+      state.wallet += payout;
+      addLog(`Collected $${payout} creator payout from "${v.name}".`);
+      speakText(`Collected ${payout} dollars from ${v.name}.`);
+      updateMetrics();
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    el.goLiveBtn.addEventListener("click", () => {
+      const name = el.projectName.value.trim() || "Untitled Venture";
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "venture";
+      const liveUrl = `https://${slug}-${Math.floor(100 + Math.random() * 900)}.ventureforge.app`;
+      const model = el.monetizationModel.value;
+      const wau = Number(el.targetUsers.value) || 100;
+      const monthly = computeMonthlyEstimate(wau, model, state.type);
+
+      const venture = {
+        id: "vf_" + Date.now().toString(36),
+        name,
+        type: state.type,
+        model,
+        wau,
+        monthly,
+        prompt: el.promptInput.value.trim(),
+        liveUrl
+      };
+
+      state.currentBuild = venture;
+      state.ventures.unshift(venture);
+
+      el.liveBadge.textContent = "Live";
+      el.liveBadge.className = "status-badge live";
+      el.liveUrlText.textContent = liveUrl;
+      el.narrationStage.textContent = "Distribution Complete";
+
+      addLog(`Distributed "${name}" to ${liveUrl}`);
+      speakText(`${name} is now set to live distribution at ${liveUrl}.`);
+      renderVenturesTable();
+      updateMetrics();
+    });
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    el.downloadJsonBtn.addEventListener("click", () => {
+      const payload = {
+        name: el.projectName.value.trim() || "Untitled Venture",
+        type: state.type,
+        monetizationModel: el.monetizationModel.value,
+        estimatedWeeklyUsers: Number(el.targetUsers.value) || 100,
+        estimatedMonthlyRevenue: computeMonthlyEstimate(Number(el.targetUsers.value) || 100, el.monetizationModel.value, state.type),
+        concept: el.promptInput.value.trim(),
+        liveUrl: state.currentBuild?.liveUrl || null
+      };
+      triggerDownload("venture-blueprint.json", JSON.stringify(payload, null, 2), "application/json");
+      addLog("Exported venture-blueprint.json");
+    });
+
+    el.downloadStandaloneBtn.addEventListener("click", () => {
+      const title = escapeHtml(el.projectName.value.trim() || "My AI Venture");
+      const desc = escapeHtml(el.promptInput.value.trim() || "Built with VentureForge AI");
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #090d16; color: #f8fafc; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+  .box { max-width: 520px; background: #111827; border: 1px solid #263248; border-radius: 16px; padding: 24px; text-align: center; }
+  button { margin-top: 14px; padding: 12px 18px; border: 0; border-radius: 10px; background: #10b981; color: #04130d; font-weight: 800; cursor: pointer; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>${title}</h1>
+    <p>${desc}</p>
+    <p id="pts">Points: 0</p>
+    <button onclick="document.getElementById('pts').textContent = 'Points: ' + (Number(document.getElementById('pts').textContent.split(': ')[1]) + 10)">Play / Earn +10</button>
+  </div>
+</body>
+</html>`;
+      triggerDownload("index.html", html, "text/html");
+      addLog("Exported standalone index.html app file.");
+    });
+
+    syncPreviewFromForm();
+  </script>
+</body>
+</html>
